@@ -19,7 +19,7 @@ async function enter(nextCode){
  code=nextCode;try{sessionStorage.setItem(roomKey,code);sessionStorage.setItem('formwheel_reflex_name',$('battleName').value)}catch{}
  shownRound=0;submittedRound=0;if(unsubscribe)unsubscribe();
  await onDisconnect(ref(db,`reflexRooms/${code}/presence/${uid}`)).set(false);await set(ref(db,`reflexRooms/${code}/presence/${uid}`),true);
- unsubscribe=onValue(ref(db,`reflexRooms/${code}`),s=>{room=s.val();render()},report);
+ unsubscribe=onValue(ref(db,`reflexRooms/${code}`),s=>{const next=s.val();if(next?.status==='playing'&&room?.status!=='playing'){shownRound=0;shownAt=0;submittedRound=0}room=next;render()},report);
  $('battleLeave').hidden=false;$('battleCode').value=code;cancelAnimationFrame(raf);tick();
 }
 async function create(){if($('game').style.display==='block')throw new Error('솔로 게임을 마친 뒤 배틀을 시작하세요.');if(code)throw new Error('현재 방에서 먼저 나가세요.');await authenticate();const nickname=name();for(let attempt=0;attempt<12;attempt++){const next=String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000),result=await runTransaction(ref(db,`reflexRooms/${next}`),cur=>cur?undefined:{version:1,status:'lobby',host:uid,round:0,players:{[uid]:{name:nickname}},presence:{[uid]:true},createdAt:now()});if(result.committed){await enter(next);return}}throw new Error('빈 방 코드를 찾지 못했습니다. 다시 시도하세요.')}
