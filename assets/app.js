@@ -27,7 +27,7 @@ let missTimer = null;
 const FAILURE_MS = 500;
 const RESPONSE_LIMIT_MS = 5000;
 let best = 0;
-try { best = Number(localStorage.getItem("formwheel_reflex_best") || 0) || 0; } catch {}
+try { const storedBest = Number(localStorage.getItem("formwheel_reflex_best") || 0); best = Number.isFinite(storedBest) && storedBest > 0 ? storedBest : 0; } catch {}
 
 function goHome(){
   window.location.href = HOME_URL;
