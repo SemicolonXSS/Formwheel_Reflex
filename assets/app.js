@@ -141,7 +141,12 @@ function hit(){
     return;
   }
   if(phase !== "go") return;
-  const time = Math.max(1, Math.round(performance.now() - goAt));
+  const elapsed = performance.now() - goAt;
+  if(elapsed >= RESPONSE_LIMIT_MS){
+    recordAttempt(FAILURE_MS,"TIME OUT","미응답 · 500 ms로 기록");
+    return;
+  }
+  const time = Math.max(1, Math.round(elapsed));
   validTimes.push(time);
   recordAttempt(time,`${time} ms`,"좋아요!");
 }
