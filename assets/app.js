@@ -37,18 +37,12 @@ document.getElementById("logo").addEventListener("click", goHome);
 document.getElementById("homeBtn").addEventListener("click", goHome);
 document.getElementById("gamesBtn").addEventListener("click", goHome);
 
-let ghostEnabled=false,ghostBaseline=null;
-try{ghostEnabled=localStorage.getItem("fw_reflex_ghost_enabled")==="true"}catch{}
-const ghostToggle=document.createElement("label");
-ghostToggle.style.cssText="display:flex;align-items:center;gap:10px;margin:14px 0;font-weight:700";
-const ghostInput=document.createElement("input");ghostInput.type="checkbox";ghostInput.checked=ghostEnabled;
-ghostToggle.append(ghostInput,document.createTextNode("👻 GHOST RACE · 과거의 나와 대결"));
-document.getElementById("startBtn").before(ghostToggle);
+const ghostEnabled=true;
+let ghostBaseline=null;
 const ghostGame=document.createElement("p"),ghostResult=document.createElement("p");
 for(const el of [ghostGame,ghostResult]){el.hidden=true;el.setAttribute("role","status");el.style.cssText="margin:12px 0;font-weight:700;line-height:1.6"}
 document.getElementById("roundStartBtn").after(ghostGame);
 document.getElementById("reflexAwards").before(ghostResult);
-ghostInput.addEventListener("change",()=>{ghostEnabled=ghostInput.checked;try{localStorage.setItem("fw_reflex_ghost_enabled",String(ghostEnabled))}catch{}});
 function ghostComparison(value){const delta=ghostBaseline-value;return delta>0?delta+"ms 단축!":delta<0?(-delta)+"ms 차이":"동점!"}
 function showGame(){
   intro.style.display = "none";
