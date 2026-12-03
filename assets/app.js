@@ -113,7 +113,7 @@ function recordAttempt(time,title,sub){
   clearTimeout(timer);
   clearTimeout(missTimer);
   times.push(time);
-  if(ghostEnabled){const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length);ghostGame.textContent=ghostBaseline===null?"👻 현재 평균 "+avg+"ms · 첫 기록 도전":"👻 현재 평균 "+avg+"ms / 고스트 "+ghostBaseline+"ms · "+ghostComparison(avg);}
+  if(ghostEnabled){const avg=Math.round(times.reduce((a,b)=>a+b,0)/times.length);ghostGame.textContent=validTimes.length!==times.length?"👻 실패 라운드 포함 · 고스트 승패 제외":ghostBaseline===null?"👻 현재 평균 "+avg+"ms · 첫 기록 도전":"👻 현재 평균 "+avg+"ms / 고스트 "+ghostBaseline+"ms · "+ghostComparison(avg);}
   waiting = false;
   setStage("done",title,sub);
   clearTimeout(transitionTimer);
