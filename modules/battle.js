@@ -51,7 +51,10 @@ async function leave(){
   },{applyLocally:false});
   if(!result.committed)throw new Error('퇴장 저장에 실패했습니다. 다시 시도하세요.');
  }else if(current?.players?.[uid]){
-  await update(target,{['players/'+uid]:null,['presence/'+uid]:null});
+  // An absent presence node cannot be deleted by a guest under RTDB rules.
+  const changes={['players/'+uid]:null};
+  if(current.presence?.[uid]!==undefined&&current.presence?.[uid]!==null)changes['presence/'+uid]=null;
+  await update(target,changes);
  }
  cancelAnimationFrame(raf);unsubscribe?.();unsubscribe=null;code='';room=null;
  try{sessionStorage.removeItem(roomKey);await onDisconnect(ref(db,`reflexRooms/${old}/presence/${uid}`)).cancel()}finally{render()}
