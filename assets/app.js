@@ -47,6 +47,7 @@ function ghostComparison(value){const delta=ghostBaseline-value;return delta>0?d
 function showGame(){
   intro.style.display = "none";
   result.style.display = "none";
+  document.getElementById("finalTime").removeAttribute("data-fw-share-result");
   game.style.display = "block";
   clearTimeout(timer);
   clearTimeout(transitionTimer);
@@ -208,6 +209,7 @@ function finish(){
   if(ghostEnabled){ghostResult.hidden=false;ghostResult.textContent=validTimes.length!==times.length?"👻 실패 라운드 포함 · 고스트 승패 제외":ghostBaseline===null?"👻 첫 고스트 기록 등록: "+avg+"ms":"👻 내 평균 "+avg+"ms / 고스트 "+ghostBaseline+"ms · "+ghostComparison(avg);}
   saveReflexHistory(avg);
   document.getElementById("finalTime").textContent = avg;
+  document.getElementById("finalTime").setAttribute("data-fw-share-result", `${avg} ms`);
   document.getElementById("rank").textContent = getRank(avg);
   document.getElementById("bestStat").textContent = best ? `${best} ms` : "기록 없음";
   document.getElementById("avgStat").textContent = `${avg} ms`;
