@@ -69,6 +69,7 @@
     </div>
     <p id="reflexAwards" role="status" style="margin-top:12px;line-height:1.9"></p><div class="actions">
       <button class="secondary" id="againBtn">다시 하기</button>
+      <button class="secondary" type="button" id="fw-reflex-result-share">기록 공유</button>
       <button class="primary" id="gamesBtn">Games로</button>
     </div>
   </section>
@@ -92,11 +93,11 @@
 <details><summary>친구와 대결할 수 있나요?</summary><p>Battle에서 방을 만들고 친구에게 4자리 코드를 공유하세요. 온라인 연결이 필요합니다.</p></details>
 <details><summary>기록은 어디에 저장되나요?</summary><p>솔로 플레이 기록은 현재 기기에 저장됩니다. 글로벌 순위는 제공하지 않습니다.</p></details>
 <div lang="en"><h3>Free online reaction time test</h3><p>Choose 3, 5 or 10 rounds, wait for the GO signal, then click or tap as quickly as you can. Check your best and average reaction time in milliseconds. Device and display latency can affect results.</p></div>
-<p><a href="https://semicolonxss.github.io/Formwheel/">Formwheel 무료 웹게임 및 창작 도구 더 보기</a></p>
+<p><a href="https://semicolonxss.github.io/Formwheel/">Formwheel 무료 웹게임 및 창작 도구 더 보기</a> · <a href="https://semicolonxss.github.io/Formwheel/code.html">반응속도 측정 원리가 궁금하다면 코딩 연습하기</a></p>
 </section>
 </main>
 
-<script src="./assets/app.js?v=20261203-auto-ghost"></script>
+<script src="./assets/app.js?v=20261213-trinity"></script>
 <script type="module" src="./modules/battle.js?v=20261124-scoped-rooms"></script>
 <script type="module" src="https://semicolonxss.github.io/Formwheel/shared/challenge-4050.js?v=20261011"></script>
 <script type="module" src="https://semicolonxss.github.io/Formwheel/assets/live-presence.js?v=20261017-duration"></script>
@@ -104,6 +105,7 @@
 <script defer src="https://semicolonxss.github.io/Formwheel/shared/share-card-v2.js?v=20261123"></script>
 <script defer src="https://semicolonxss.github.io/Formwheel/shared/game-discovery.js?v=20261124"></script>
 <script id="fw-winter-gift-2026">(()=>{'use strict';const now=Date.now(),end=Date.parse('2026-12-28T00:00:00+09:00');if(now<Date.parse('2026-12-24T00:00:00+09:00')||now>=end)return;const gift=document.createElement('a');gift.href='https://semicolonxss.github.io/Formwheel/?winterGift=Reflex';gift.textContent='🎁';gift.setAttribute('aria-label','겨울 축제 선물 수집');gift.style.cssText='display:inline-block;font-size:22px;margin:14px;padding:8px;text-decoration:none';document.body.append(gift);const w=document.createElement('section');w.style.cssText='margin:12px auto;max-width:640px;padding:16px;background:#153b50;color:white;border-radius:14px;text-align:center';const h=document.createElement('h2');h.textContent='❄ SNOW REFLEX';h.style.color='white';const b=document.createElement('button');b.textContent='시작';const o=document.createElement('p');o.style.color='white';let state=0,timer=0,t=0;b.onclick=()=>{if(state===0){state=1;b.textContent='기다리세요';o.textContent='';timer=setTimeout(()=>{state=2;t=performance.now();b.textContent='❄ 눈송이 클릭!'},1000+Math.random()*2500)}else if(state===1){clearTimeout(timer);state=0;b.textContent='다시 시작';o.textContent='너무 빨랐어요!'}else{const ms=Math.round(performance.now()-t);state=0;b.textContent='다시 시작';o.textContent=ms+' ms'}};w.append(h,b,o);document.body.prepend(w);setTimeout(()=>{gift.remove();w.remove();},end-now)})();</script>
+<script id="fw-reflex-result-share-handler">document.getElementById("fw-reflex-result-share").addEventListener("click",function(){if(window.FormwheelShare?.open){window.FormwheelShare.open();}else{window.prompt("Reflex 링크 복사","https://semicolonxss.github.io/Formwheel_Reflex/");}});</script>
 </body>
 </html>
 
