@@ -58,6 +58,7 @@ function showGame(){
   gameActive = false;
   phase = "idle";
   waiting = false;
+  pausedForVisibility = false;
   roundText.textContent = `ROUND 1 / ${maxRounds}`;
   setStage("ready", "READY", "아래 시작 버튼을 누르면 시작합니다");
   document.getElementById("roundStartBtn").hidden = false;
@@ -65,12 +66,14 @@ function showGame(){
   ghostGame.hidden=!ghostEnabled;ghostResult.hidden=true;
   if(ghostEnabled){const rows=readReflexHistory().filter(r=>r.rounds===maxRounds&&r.success===r.rounds);ghostBaseline=rows.length?Math.min(...rows.map(r=>r.avg)):null;ghostGame.textContent=ghostBaseline===null?"👻 첫 완주 기록에 도전!":"👻 고스트 목표 평균 "+ghostBaseline+"ms";}
   updateBest();
+  document.getElementById("roundStartBtn").focus({preventScroll:true});
 }
 
 function startRounds(){
   if(gameActive) return;
   document.getElementById("roundStartBtn").hidden = true;
   gameActive = true;
+  stage.focus({preventScroll:true});
   nextRound();
 }
 
@@ -90,6 +93,13 @@ function nextRound(retry = false){
   if(!retry) round++;
   phase = "waiting";
   roundText.textContent = `ROUND ${round} / ${maxRounds}`;
+  if(document.hidden){
+    pausedForVisibility = true;
+    waiting = false;
+    phase = "paused";
+    setStage("ready","PAUSED","화면으로 돌아오면 현재 라운드를 다시 시작합니다");
+    return;
+  }
   waiting = true;
   setStage("ready","READY","잠시 후 화면이 바뀝니다");
 
@@ -97,6 +107,7 @@ function nextRound(retry = false){
   clearTimeout(timer);
   timer = setTimeout(()=>{
     if(!gameActive) return;
+    if(document.hidden){nextRound(true);return;}
     waiting = false;
     phase = "go";
     goAt = performance.now();
