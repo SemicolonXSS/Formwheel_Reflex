@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="무료 반응속도 테스트 (Reaction Time Test) | Reflex - Formwheel">
 <meta name="twitter:description" content="설치 없이 반응속도를 ms 단위로 측정하세요. 3·5·10라운드 솔로 테스트, 평균·최고 기록, 친구와 5라운드 배틀을 지원합니다. Free online reaction time test.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Formwheel Reflex","alternateName":"Reaction Time Test","url":"https://semicolonxss.github.io/Formwheel_Reflex/","description":"설치 없이 반응속도를 ms 단위로 측정하세요. 3·5·10라운드 솔로 테스트, 평균·최고 기록, 친구와 5라운드 배틀을 지원합니다. Free online reaction time test.","applicationCategory":"GameApplication","operatingSystem":"Web browser","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"Formwheel","url":"https://semicolonxss.github.io/Formwheel/"}}</script>
-<link rel="preload" href="./assets/app.js?v=20261228-focus-visibility" as="script">
+<link rel="preload" href="./assets/app.js?v=20261229-first-start" as="script">
 <script src="https://semicolonxss.github.io/Formwheel/shared/form-signal.js?v=091"></script><style id="fw-arcade-polish-20261228">
 /* Default arcade design only. Equipped Formwheel themes, app state and game rules are unchanged. */
 body:not([data-fw-global-theme]):not(.reflex-go-active){--arc-bg:#fffbeb;--arc-panel:#ffffff;--arc-inset:#fff4cf;--arc-line:#dfd2a2;--arc-text:#231f15;--arc-muted:#766841;--arc-accent:#765600;--arc-action-text:#ffffff;--arc-soft:#fff1b3;--arc-danger:#9c302d;background-color:var(--arc-bg);background-image:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--arc-accent) 12%,transparent),transparent 42%),radial-gradient(ellipse at 95% 7%,color-mix(in srgb,var(--arc-accent) 8%,transparent),transparent 32%);color:var(--arc-text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",system-ui,sans-serif;font-kerning:normal}
@@ -72,6 +72,7 @@ body:not(.reflex-go-active) .intro{padding:clamp(16px,3vw,28px);text-align:left}
 body[data-fw-global-theme]:not(.reflex-go-active) .intro button[data-reflex-rounds]{background:transparent;color:inherit;border-color:currentColor}
 
 </style>
+<style id="reflex-solo-first-start">body.reflex-solo-playing #fw-tutorial,body.reflex-solo-playing .fw-tutorial-launch{display:none!important}</style>
 </head>
 <body><a id="secol-skip-link" href="#secol-main-content">본문으로 건너뛰기</a><span id="secol-main-content" tabindex="-1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" aria-label="본문 시작"></span>
 <main class="app">
@@ -103,9 +104,9 @@ body[data-fw-global-theme]:not(.reflex-go-active) .intro button[data-reflex-roun
         <div class="small" id="stageSub">준비되면 화면을 눌러주세요</div>
       </div>
     </div>
-    <details id="fw-hint" style="margin:10px 0"><summary style="cursor:pointer;padding:8px">? 상황별 도움말</summary><p id="fw-hint-text" aria-live="off">시작 버튼을 누르고 GO 신호를 기다리세요.</p></details>
-    <button class="primary" id="roundStartBtn" type="button" style="width:100%;margin-top:14px">시작</button>
-    <div class="note">너무 빨리 누르면 실패합니다. 시작 버튼을 누른 뒤 화면의 신호가 바뀌면 반응하세요.</div>
+    <details id="fw-hint" style="margin:10px 0"><summary style="cursor:pointer;padding:8px">? 상황별 도움말</summary><p id="fw-hint-text" aria-live="off">화면에 GO 신호가 나타날 때까지 기다리세요.</p></details>
+    <button class="primary" id="roundStartBtn" type="button" hidden style="width:100%;margin-top:14px">시작</button>
+    <div class="note">GO 신호가 나타나면 화면을 누르세요. 너무 빨리 누르면 실패합니다.</div>
   </section>
 
   <section class="card result" id="result">
@@ -136,7 +137,7 @@ body[data-fw-global-theme]:not(.reflex-go-active) .intro button[data-reflex-roun
 <div class="actions" style="margin-top:12px"><button id="battleCreate" class="secondary">방 만들기</button><button id="battleJoin" class="secondary">참가</button><button id="battleStart" class="primary" hidden>5라운드 시작 / 재시작</button><button id="battleLeave" class="secondary" hidden>나가기</button></div><p id="battleMessage" role="status"></p><p style="font-size:12px;opacity:.8">💡 배틀은 방 만들기 → 친구에게 4자리 코드 공유 → 참가 → 시작 순서예요.</p><button id="battleTap" class="primary" style="height:190px;font-size:36px;touch-action:manipulation" hidden>READY</button><ol id="battlePlayers"></ol></section>
 <section class="card" style="padding:22px;margin-top:20px;line-height:1.7" aria-labelledby="reflex-guide-title">
 <h2 id="reflex-guide-title">무료 온라인 반응속도 테스트 사용법</h2>
-<ol><li>3, 5, 10라운드 중 하나를 선택하고 게임을 시작하세요.</li><li>시작 버튼을 누른 후 GO 신호가 나타날 때까지 기다리세요.</li><li>신호가 나타나면 화면을 클릭하거나 터치하세요.</li><li>테스트가 끝나면 평균 및 최고 기록을 확인하세요.</li></ol>
+<ol><li>3, 5, 10라운드 중 하나와 신호 표시 방식을 선택하세요.</li><li>게임 시작 버튼을 한 번 누르고 GO 신호가 나타날 때까지 기다리세요.</li><li>신호가 나타나면 화면을 클릭하거나 터치하세요.</li><li>테스트가 끝나면 평균 및 최고 기록을 확인하세요.</li></ol>
 <h3>자주 묻는 질문</h3>
 <details><summary>ms는 무엇인가요?</summary><p>밀리초이며 1초는 1000ms입니다. 측정값이 작을수록 더 빠르게 반응한 것입니다.</p></details>
 <details><summary>모바일에서도 가능한가요?</summary><p>브라우저에서 터치로 참여할 수 있습니다. 화면과 입력 장치의 지연에 따라 기록이 달라질 수 있습니다.</p></details>
@@ -147,7 +148,7 @@ body[data-fw-global-theme]:not(.reflex-go-active) .intro button[data-reflex-roun
 </section>
 </main>
 
-<script src="./assets/app.js?v=20261228-focus-visibility"></script>
+<script src="./assets/app.js?v=20261229-first-start"></script>
 <script type="module" src="./modules/battle.js?v=20261124-scoped-rooms"></script>
 <script type="module" src="https://semicolonxss.github.io/Formwheel/shared/challenge-4050.js?v=20261011"></script>
 <script type="module" src="https://semicolonxss.github.io/Formwheel/assets/live-presence.js?v=20261017-duration"></script>
@@ -156,7 +157,7 @@ body[data-fw-global-theme]:not(.reflex-go-active) .intro button[data-reflex-roun
 <script defer src="https://semicolonxss.github.io/Formwheel/shared/game-discovery.js?v=20261124"></script>
 <script id="fw-winter-gift-2026">(()=>{'use strict';const now=Date.now(),end=Date.parse('2026-12-28T00:00:00+09:00');if(now<Date.parse('2026-12-24T00:00:00+09:00')||now>=end)return;const gift=document.createElement('a');gift.href='https://semicolonxss.github.io/Formwheel/?winterGift=Reflex';gift.textContent='🎁';gift.setAttribute('aria-label','겨울 축제 선물 수집');gift.style.cssText='display:inline-block;font-size:22px;margin:14px;padding:8px;text-decoration:none';document.body.append(gift);const w=document.createElement('section');w.style.cssText='margin:12px auto;max-width:640px;padding:16px;background:#153b50;color:white;border-radius:14px;text-align:center';const h=document.createElement('h2');h.textContent='❄ SNOW REFLEX';h.style.color='white';const b=document.createElement('button');b.textContent='시작';const o=document.createElement('p');o.style.color='white';let state=0,timer=0,t=0;b.onclick=()=>{if(state===0){state=1;b.textContent='기다리세요';o.textContent='';timer=setTimeout(()=>{state=2;t=performance.now();b.textContent='❄ 눈송이 클릭!'},1000+Math.random()*2500)}else if(state===1){clearTimeout(timer);state=0;b.textContent='다시 시작';o.textContent='너무 빨랐어요!'}else{const ms=Math.round(performance.now()-t);state=0;b.textContent='다시 시작';o.textContent=ms+' ms'}};w.append(h,b,o);document.body.prepend(w);setTimeout(()=>{gift.remove();w.remove();},end-now)})();</script>
 <script id="fw-reflex-result-share-handler">document.getElementById("fw-reflex-result-share").addEventListener("click",function(){if(window.FormwheelShare?.open){window.FormwheelShare.open();}else{window.prompt("Reflex 링크 복사","https://semicolonxss.github.io/Formwheel_Reflex/");}});</script>
-<script id="fw-hint-script">(()=>{const title=document.getElementById('stageTitle'),hint=document.getElementById('fw-hint-text');function refresh(){const state=title.textContent.trim().toUpperCase();const message=state==='GO'?'지금 화면을 누르세요!':state==='READY'?'시작 버튼을 누르고 신호를 기다리세요.':document.getElementById('stageSub').textContent.trim();if(hint.textContent!==message)hint.textContent=message;}new MutationObserver(refresh).observe(title.parentElement,{childList:true,characterData:true,subtree:true});refresh();})();</script>
+<script id="fw-hint-script">(()=>{const title=document.getElementById('stageTitle'),hint=document.getElementById('fw-hint-text');function refresh(){const state=title.textContent.trim().toUpperCase();const message=state==='GO!'?'지금 화면을 누르세요!':state==='READY'?'GO 신호를 기다리세요.':document.getElementById('stageSub').textContent.trim();if(hint.textContent!==message)hint.textContent=message;}new MutationObserver(refresh).observe(title.parentElement,{childList:true,characterData:true,subtree:true});refresh();})();</script>
 </body>
 </html>
 

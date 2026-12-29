@@ -60,13 +60,20 @@ function showGame(){
   waiting = false;
   pausedForVisibility = false;
   roundText.textContent = `ROUND 1 / ${maxRounds}`;
-  setStage("ready", "READY", "아래 시작 버튼을 누르면 시작합니다");
-  document.getElementById("roundStartBtn").hidden = false;
+  // Entering a solo game is the deliberate start action. Dismiss the shared
+  // tutorial before starting the timer so it cannot cover the reaction area.
+  const tutorial = document.getElementById("fw-tutorial");
+  if (tutorial && !tutorial.hidden) {
+    const close = [...tutorial.querySelectorAll("button")].find(button => button.textContent.trim() === "건너뛰기");
+    close?.click();
+  }
+  document.body.classList.add("reflex-solo-playing");
   ghostBaseline=null;
   ghostGame.hidden=!ghostEnabled;ghostResult.hidden=true;
   if(ghostEnabled){const rows=readReflexHistory().filter(r=>r.rounds===maxRounds&&r.success===r.rounds);ghostBaseline=rows.length?Math.min(...rows.map(r=>r.avg)):null;ghostGame.textContent=ghostBaseline===null?"👻 첫 완주 기록에 도전!":"👻 고스트 목표 평균 "+ghostBaseline+"ms";}
   updateBest();
-  document.getElementById("roundStartBtn").focus({preventScroll:true});
+  stage.scrollIntoView({block:"center",behavior:"instant"});
+  startRounds();
 }
 
 function startRounds(){
@@ -186,6 +193,14 @@ stage.addEventListener("pointerdown",(e)=>{
   hit();
 });
 
+function placeSignalSetting(){
+  const setting = document.querySelector("#game .fw-signal-setting");
+  const start = document.getElementById("startBtn");
+  if(setting && start) start.before(setting);
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded",placeSignalSetting,{once:true});
+else placeSignalSetting();
+
 document.getElementById("startBtn").addEventListener("click", showGame);
 document.getElementById("roundStartBtn").addEventListener("click", startRounds);
 document.getElementById("againBtn").addEventListener("click", showGame);
@@ -228,6 +243,7 @@ function finish(){
   document.getElementById("roundStat").textContent = `${validTimes.length}회 성공 / ${times.length}회 도전`;
 
   game.style.display = "none";
+  document.body.classList.remove("reflex-solo-playing");
   result.style.display = "block";
   window.dispatchEvent(new CustomEvent("fw:4050:complete",{detail:{gameId:"reflex"}}));
 }
