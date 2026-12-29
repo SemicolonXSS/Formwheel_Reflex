@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="무료 반응속도 테스트 (Reaction Time Test) | Reflex - Formwheel">
 <meta name="twitter:description" content="설치 없이 반응속도를 ms 단위로 측정하세요. 3·5·10라운드 솔로 테스트, 평균·최고 기록, 친구와 5라운드 배틀을 지원합니다. Free online reaction time test.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Formwheel Reflex","alternateName":"Reaction Time Test","url":"https://semicolonxss.github.io/Formwheel_Reflex/","description":"설치 없이 반응속도를 ms 단위로 측정하세요. 3·5·10라운드 솔로 테스트, 평균·최고 기록, 친구와 5라운드 배틀을 지원합니다. Free online reaction time test.","applicationCategory":"GameApplication","operatingSystem":"Web browser","inLanguage":"ko","isPartOf":{"@type":"WebSite","name":"Formwheel","url":"https://semicolonxss.github.io/Formwheel/"}}</script>
-<link rel="preload" href="./assets/app.js?v=20261229-first-start" as="script">
+<link rel="preload" href="./assets/app.js?v=20261229-signal-contrast" as="script">
 <script src="https://semicolonxss.github.io/Formwheel/shared/form-signal.js?v=091"></script><style id="fw-arcade-polish-20261228">
 /* Default arcade design only. Equipped Formwheel themes, app state and game rules are unchanged. */
 body:not([data-fw-global-theme]):not(.reflex-go-active){--arc-bg:#fffbeb;--arc-panel:#ffffff;--arc-inset:#fff4cf;--arc-line:#dfd2a2;--arc-text:#231f15;--arc-muted:#766841;--arc-accent:#765600;--arc-action-text:#ffffff;--arc-soft:#fff1b3;--arc-danger:#9c302d;background-color:var(--arc-bg);background-image:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--arc-accent) 12%,transparent),transparent 42%),radial-gradient(ellipse at 95% 7%,color-mix(in srgb,var(--arc-accent) 8%,transparent),transparent 32%);color:var(--arc-text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",system-ui,sans-serif;font-kerning:normal}
@@ -72,6 +72,32 @@ body:not(.reflex-go-active) .intro{padding:clamp(16px,3vw,28px);text-align:left}
 body[data-fw-global-theme]:not(.reflex-go-active) .intro button[data-reflex-rounds]{background:transparent;color:inherit;border-color:currentColor}
 
 </style>
+<style id="reflex-solo-signal-contrast">
+/* The selected round and game signal must override decorative Hub themes.
+   Scope to the solo stage so Battle and all other themed UI are unchanged. */
+body #intro button[data-reflex-rounds][aria-pressed="true"] {
+  background:#19170f!important;color:#fff7cf!important;border:2px solid #a87900!important;
+  box-shadow:inset 0 0 0 2px #ffdc43!important;font-weight:850;
+}
+body #intro button[data-reflex-rounds][aria-pressed="true"]::after {
+  content:" ✓";font-weight:900;color:#ffe46d;
+}
+body #stage.stage.ready {
+  background:#fff226!important;color:#211900!important;border:2px solid #a87900!important;
+  transition:none;
+}
+body #stage.stage.ready #stageTitle,body #stage.stage.ready #stageSub {
+  color:#211900!important;text-shadow:none!important;
+}
+body #stage.stage.go {
+  background:#090a0d!important;color:#fff!important;border:3px solid #ffeb3b!important;
+  box-shadow:0 0 0 2px #090a0d!important;transition:none;
+}
+body #stage.stage.go #stageTitle,body #stage.stage.go #stageSub {
+  color:#fff!important;text-shadow:none!important;opacity:1!important;
+}
+body #stage.stage.go #stageSub {font-weight:850;font-size:clamp(18px,4vw,25px)}
+</style>
 <style id="reflex-solo-first-start">body.reflex-solo-playing #fw-tutorial,body.reflex-solo-playing .fw-tutorial-launch{display:none!important}</style>
 </head>
 <body><a id="secol-skip-link" href="#secol-main-content">본문으로 건너뛰기</a><span id="secol-main-content" tabindex="-1" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" aria-label="본문 시작"></span>
@@ -90,7 +116,7 @@ body[data-fw-global-theme]:not(.reflex-go-active) .intro button[data-reflex-roun
       <div class="rule"><b>🎯 CLICK</b><span>최대한 빠르게</span></div>
       <div class="rule"><b>🏆 RECORD</b><span>최고 기록에 도전</span></div>
     </div>
-    <div style="margin:12px 0"><b>🎯 도전 모드</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" data-reflex-rounds="3" aria-pressed="false" onclick="setReflexRounds(3)">⚡ 3라운드</button><button type="button" data-reflex-rounds="5" aria-pressed="true" onclick="setReflexRounds(5)">🎯 5라운드</button><button type="button" data-reflex-rounds="10" aria-pressed="false" onclick="setReflexRounds(10)">🏆 10라운드</button></div></div><button class="primary" id="startBtn">게임 시작</button>
+    <div style="margin:12px 0"><b>🎯 도전 모드</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" data-reflex-rounds="3" aria-pressed="true" onclick="setReflexRounds(3)">⚡ 3라운드</button><button type="button" data-reflex-rounds="5" aria-pressed="false" onclick="setReflexRounds(5)">🎯 5라운드</button><button type="button" data-reflex-rounds="10" aria-pressed="false" onclick="setReflexRounds(10)">🏆 10라운드</button></div></div><button class="primary" id="startBtn">게임 시작</button>
   </section>
 
   <section class="card game" id="game">
@@ -148,7 +174,7 @@ body[data-fw-global-theme]:not(.reflex-go-active) .intro button[data-reflex-roun
 </section>
 </main>
 
-<script src="./assets/app.js?v=20261229-first-start"></script>
+<script src="./assets/app.js?v=20261229-signal-contrast"></script>
 <script type="module" src="./modules/battle.js?v=20261124-scoped-rooms"></script>
 <script type="module" src="https://semicolonxss.github.io/Formwheel/shared/challenge-4050.js?v=20261011"></script>
 <script type="module" src="https://semicolonxss.github.io/Formwheel/assets/live-presence.js?v=20261017-duration"></script>

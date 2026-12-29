@@ -10,10 +10,23 @@ const roundText = document.getElementById("roundText");
 const bestText = document.getElementById("bestText");
 
 let round = 0;
-let maxRounds = 5;
+const REFLEX_ROUNDS_KEY = "fw_reflex_rounds_v1";
+const REFLEX_ROUND_OPTIONS = [3, 5, 10];
+let maxRounds = 3;
+try {
+  const savedRounds = Number(localStorage.getItem(REFLEX_ROUNDS_KEY));
+  if (REFLEX_ROUND_OPTIONS.includes(savedRounds)) maxRounds = savedRounds;
+} catch {}
 const reflexBadges = [ ["first","🎮 첫 완주"],["perfect","🎯 올클리어"],["fast","⚡ 평균 300ms"],["lightning","🌩️ 최고 200ms"] ];
-function setReflexRounds(n){maxRounds=n;document.querySelectorAll("[data-reflex-rounds]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.reflexRounds)===n)));}
+function setReflexRounds(n, persist = true){
+  if (!REFLEX_ROUND_OPTIONS.includes(n)) return;
+  maxRounds = n;
+  document.querySelectorAll("[data-reflex-rounds]").forEach(b =>
+    b.setAttribute("aria-pressed", String(Number(b.dataset.reflexRounds) === n)));
+  if (persist) try { localStorage.setItem(REFLEX_ROUNDS_KEY, String(n)); } catch {}
+}
 window.setReflexRounds=setReflexRounds;
+setReflexRounds(maxRounds, false);
 function reflexAwards(avg){let owned={};try{const saved=JSON.parse(localStorage.getItem("fw_reflex_awards_v1")||"{}");if(saved&&typeof saved==="object"&&!Array.isArray(saved))owned=saved;}catch{};owned.first=true;if(validTimes.length===times.length)owned.perfect=true;if(avg<=300&&validTimes.length===times.length)owned.fast=true;if(best&&best<=200)owned.lightning=true;try{localStorage.setItem("fw_reflex_awards_v1",JSON.stringify(owned))}catch{};document.getElementById("reflexAwards").textContent=reflexBadges.map(([id,label])=>owned[id]?label+" ✅":label+" 🔒").join(" · ");}
 let times = [];
 let validTimes = [];
